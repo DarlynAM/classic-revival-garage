@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Classic Revival Garage</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#0d0d0d;color:white}
+header{background:#111;padding:20px;text-align:center;border-bottom:3px solid #b30000}
+.logo{width:120px;border-radius:50%;margin-bottom:10px}
+header h1{font-size:28px}
+header span{color:#c90000}
+select{margin-top:12px;padding:8px;border-radius:8px;background:#222;color:white;border:1px solid #b30000}
+.content{padding-bottom:85px}
+.hero{text-align:center;padding:25px;background:linear-gradient(#1a1a1a,#0d0d0d)}
+.hero h2{color:#d4af37;margin-bottom:10px}
+.hero-img,.servicio-img,.galeria-img{width:100%;border-radius:14px;margin-top:15px;object-fit:cover}
+.hero-img{max-height:320px}
+.menu{display:grid;grid-template-columns:repeat(2,1fr);gap:15px;padding:20px}
+.card{background:#1c1c1c;padding:20px;border-radius:15px;text-align:center;border:1px solid #333;cursor:pointer}
+.card:hover{background:#b30000}
+.section{display:none;padding:20px}
+.section.active{display:block}
+.section h2{color:#d4af37;margin-bottom:15px;border-bottom:2px solid #b30000;padding-bottom:8px}
+.project{background:#1c1c1c;margin-bottom:18px;padding:15px;border-radius:12px;border-left:5px solid #b30000}
+.project h3{margin-top:10px;margin-bottom:8px;color:#fff}
+.progress{background:#333;border-radius:10px;margin-top:10px;overflow:hidden}
+.bar{height:10px;background:#c90000}
+button{background:#b30000;color:white;border:none;padding:12px;border-radius:10px;width:100%;margin-top:15px;font-size:16px;cursor:pointer}
+button:hover{background:#d00000}
+input,textarea{width:100%;padding:12px;margin-top:10px;border-radius:8px;border:none;background:#222;color:white}
+.galeria{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.antes-despues{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+iframe{width:100%;height:250px;border:0;border-radius:12px;margin-top:12px}
+.nav{position:fixed;bottom:0;left:0;width:100%;background:#111;display:flex;justify-content:space-around;padding:12px 0;border-top:2px solid #b30000}
+.nav button{width:auto;margin:0;background:none;font-size:14px}
+</style>
+</head>
+
+<body>
+
+<header>
+<img src="imagenes/logo.png" class="logo" alt="Logo">
+<h1>Classic <span>Revival</span> Garage</h1>
+<p id="subtitulo">Restauración de vehículos clásicos</p>
+
+<select id="idioma" onchange="cambiarIdioma()">
+<option value="es">Español</option>
+<option value="en">English</option>
+</select>
+</header>
+
+<div class="content">
+
+<section class="hero">
+<h2 id="heroTitulo">Restauramos historia sobre ruedas</h2>
+<p id="heroTexto">Seguimiento de proyectos, presupuestos, citas y servicios desde una sola app.</p>
+<img src="imagenes/taller.jpg" class="hero-img" alt="Taller">
+</section>
+
+<section id="inicio" class="section active">
+<div class="menu">
+<div class="card" onclick="mostrar('proyectos')">🚗<h3 id="cardProyectos">Proyectos</h3></div>
+<div class="card" onclick="mostrar('servicios')">🛠️<h3 id="cardServicios">Servicios</h3></div>
+<div class="card" onclick="mostrar('galeria')">📸<h3 id="cardGaleria">Galería</h3></div>
+<div class="card" onclick="mostrar('presupuesto')">📋<h3 id="cardPresupuesto">Presupuesto</h3></div>
+<div class="card" onclick="mostrar('citas')">📅<h3 id="cardCitas">Citas</h3></div>
+<div class="card" onclick="mostrar('contacto')">📞<h3 id="cardContacto">Contacto</h3></div>
+</div>
+</section>
+
+<section id="proyectos" class="section">
+<h2 id="tituloProyectos">Proyectos en curso</h2>
+
+<div class="project">
+<img src="imagenes/camaro.jpg" class="servicio-img">
+<h3>Chevrolet Camaro 1978</h3>
+<p id="camaroTexto">Restauración integral: mecánica, chapa y pintura.</p>
+<p>60%</p>
+<div class="progress"><div class="bar" style="width:60%"></div></div>
+</div>
+
+<div class="project">
+<img src="imagenes/mustang.jpg" class="servicio-img">
+<h3>Ford Mustang 1967</h3>
+<p id="mustangTexto">Pintura completa y reparación de carrocería.</p>
+<p>35%</p>
+<div class="progress"><div class="bar" style="width:35%"></div></div>
+</div>
+</section>
+
+<section id="servicios" class="section">
+<h2 id="tituloServicios">Servicios</h2>
+
+<div class="project">
+<img src="imagenes/mecanico.jpg" class="servicio-img">
+<h3 id="servMecanica">Mecánica</h3>
+<p id="textoMecanica">Reparación de motores, frenos, suspensión y puesta a punto.</p>
+</div>
+
+<div class="project">
+<img src="imagenes/chapista.jpg" class="servicio-img">
+<h3 id="servChapa">Chapa</h3>
+<p id="textoChapa">Eliminación de óxido, reparación de golpes y fabricación de piezas.</p>
+</div>
+
+<div class="project">
+<img src="imagenes/pintor.jpg" class="servicio-img">
+<h3 id="servPintura">Pintura</h3>
+<p id="textoPintura">Pintura completa, pintura parcial, pulido y acabados profesionales.</p>
+</div>
+</section>
+
+<section id="galeria" class="section">
+<h2 id="tituloGaleria">Galería antes y después</h2>
+
+<div class="antes-despues">
+<div class="project">
+<img src="imagenes/antes.jpg" class="galeria-img">
+<h3 id="antesTexto">Antes</h3>
+</div>
+
+<div class="project">
+<img src="imagenes/despues.jpg" class="galeria-img">
+<h3 id="despuesTexto">Después</h3>
+</div>
+</div>
+
+<div class="galeria">
+<img src="imagenes/restauracion1.jpg" class="galeria-img">
+<img src="imagenes/restauracion2.jpg" class="galeria-img">
+<img src="imagenes/restauracion3.jpg" class="galeria-img">
+<img src="imagenes/restauracion4.jpg" class="galeria-img">
+</div>
+</section>
+
+<section id="presupuesto" class="section">
+<h2 id="tituloPresupuesto">Solicitar presupuesto</h2>
+
+<input type="text" id="nombre" placeholder="Nombre del cliente">
+<input type="text" id="vehiculo" placeholder="Modelo del vehículo">
+<textarea id="descripcion" rows="5" placeholder="Describe el trabajo que necesitas"></textarea>
+
+<button id="btnEnviar" onclick="enviarPresupuesto()">Enviar solicitud</button>
+<p id="mensaje"></p>
+</section>
+
+<section id="citas" class="section">
+<h2 id="tituloCitas">Pedir cita</h2>
+
+<input type="text" id="nombreCita" placeholder="Nombre">
+<input type="date" id="fechaCita">
+<input type="time" id="horaCita">
+
+<button id="btnCita" onclick="pedirCita()">Reservar cita</button>
+<p id="mensajeCita"></p>
+</section>
+
+<section id="contacto" class="section">
+<h2 id="tituloContacto">Contacto</h2>
+
+<div class="project">
+<p><strong id="telTexto">Teléfono:</strong> 604 123 456</p>
+<p><strong>Email:</strong> info@classicrevivalgarage.com</p>
+<p><strong id="dirTexto">Dirección:</strong> Polígono Industrial, Nave 12</p>
+<p><strong id="horTexto">Horario:</strong> Lunes a viernes de 08:00 a 19:30</p>
+</div>
+
+<iframe src="https://www.google.com/maps?q=A%20Coru%C3%B1a%20Pocomaco&output=embed"></iframe>
+</section>
+
+</div>
+
+<div class="nav">
+<button id="navInicio" onclick="mostrar('inicio')">Inicio</button>
+<button id="navProyectos" onclick="mostrar('proyectos')">Proyectos</button>
+<button id="navServicios" onclick="mostrar('servicios')">Servicios</button>
+<button id="navContacto" onclick="mostrar('contacto')">Contacto</button>
+</div>
+
+<script>
+function mostrar(seccion){
+document.querySelectorAll(".section").forEach(sec=>sec.classList.remove("active"));
+document.getElementById(seccion).classList.add("active");
+}
+
+function enviarPresupuesto(){
+let idioma=document.getElementById("idioma").value;
+let nombre=document.getElementById("nombre").value;
+let vehiculo=document.getElementById("vehiculo").value;
+let descripcion=document.getElementById("descripcion").value;
+let mensaje=document.getElementById("mensaje");
+
+if(nombre===""||vehiculo===""||descripcion===""){
+mensaje.innerHTML=idioma==="es"?"Por favor, cubre todos los campos.":"Please fill in all fields.";
+mensaje.style.color="red";
+}else{
+mensaje.innerHTML=idioma==="es"?"Solicitud enviada correctamente.":"Request sent successfully.";
+mensaje.style.color="lightgreen";
+}
+}
+
+function pedirCita(){
+let idioma=document.getElementById("idioma").value;
+let nombre=document.getElementById("nombreCita").value;
+let fecha=document.getElementById("fechaCita").value;
+let hora=document.getElementById("horaCita").value;
+let mensaje=document.getElementById("mensajeCita");
+
+if(nombre===""||fecha===""||hora===""){
+mensaje.innerHTML=idioma==="es"?"Completa todos los datos de la cita.":"Fill in all appointment details.";
+mensaje.style.color="red";
+}else{
+mensaje.innerHTML=idioma==="es"?"Cita reservada correctamente.":"Appointment booked successfully.";
+mensaje.style.color="lightgreen";
+}
+}
+
+function cambiarIdioma(){
+let idioma=document.getElementById("idioma").value;
+localStorage.setItem("idioma",idioma);
+
+if(idioma==="es"){
+subtitulo.innerText="Restauración de vehículos clásicos";
+heroTitulo.innerText="Restauramos historia sobre ruedas";
+heroTexto.innerText="Seguimiento de proyectos, presupuestos, citas y servicios desde una sola app.";
+cardProyectos.innerText="Proyectos";
+cardServicios.innerText="Servicios";
+cardGaleria.innerText="Galería";
+cardPresupuesto.innerText="Presupuesto";
+cardCitas.innerText="Citas";
+cardContacto.innerText="Contacto";
+tituloProyectos.innerText="Proyectos en curso";
+camaroTexto.innerText="Restauración integral: mecánica, chapa y pintura.";
+mustangTexto.innerText="Pintura completa y reparación de carrocería.";
+tituloServicios.innerText="Servicios";
+servMecanica.innerText="Mecánica";
+textoMecanica.innerText="Reparación de motores, frenos, suspensión y puesta a punto.";
+servChapa.innerText="Chapa";
+textoChapa.innerText="Eliminación de óxido, reparación de golpes y fabricación de piezas.";
+servPintura.innerText="Pintura";
+textoPintura.innerText="Pintura completa, pintura parcial, pulido y acabados profesionales.";
+tituloGaleria.innerText="Galería antes y después";
+antesTexto.innerText="Antes";
+despuesTexto.innerText="Después";
+tituloPresupuesto.innerText="Solicitar presupuesto";
+nombre.placeholder="Nombre del cliente";
+vehiculo.placeholder="Modelo del vehículo";
+descripcion.placeholder="Describe el trabajo que necesitas";
+btnEnviar.innerText="Enviar solicitud";
+tituloCitas.innerText="Pedir cita";
+nombreCita.placeholder="Nombre";
+btnCita.innerText="Reservar cita";
+tituloContacto.innerText="Contacto";
+telTexto.innerText="Teléfono:";
+dirTexto.innerText="Dirección:";
+horTexto.innerText="Horario:";
+navInicio.innerText="Inicio";
+navProyectos.innerText="Proyectos";
+navServicios.innerText="Servicios";
+navContacto.innerText="Contacto";
+}
+
+if(idioma==="en"){
+subtitulo.innerText="Classic car restoration";
+heroTitulo.innerText="We restore history on wheels";
+heroTexto.innerText="Track projects, quotes, appointments and services from one app.";
+cardProyectos.innerText="Projects";
+cardServicios.innerText="Services";
+cardGaleria.innerText="Gallery";
+cardPresupuesto.innerText="Quote";
+cardCitas.innerText="Appointments";
+cardContacto.innerText="Contact";
+tituloProyectos.innerText="Current projects";
+camaroTexto.innerText="Full restoration: mechanics, bodywork and paint.";
+mustangTexto.innerText="Full paint job and body repair.";
+tituloServicios.innerText="Services";
+servMecanica.innerText="Mechanics";
+textoMecanica.innerText="Engine, brake, suspension and tune-up repairs.";
+servChapa.innerText="Bodywork";
+textoChapa.innerText="Rust removal, dent repair and custom parts.";
+servPintura.innerText="Paint";
+textoPintura.innerText="Full paint, partial paint, polishing and professional finishes.";
+tituloGaleria.innerText="Before and after gallery";
+antesTexto.innerText="Before";
+despuesTexto.innerText="After";
+tituloPresupuesto.innerText="Request a quote";
+nombre.placeholder="Customer name";
+vehiculo.placeholder="Vehicle model";
+descripcion.placeholder="Describe the service you need";
+btnEnviar.innerText="Send request";
+tituloCitas.innerText="Book appointment";
+nombreCita.placeholder="Name";
+btnCita.innerText="Book appointment";
+tituloContacto.innerText="Contact";
+telTexto.innerText="Phone:";
+dirTexto.innerText="Address:";
+horTexto.innerText="Opening hours:";
+navInicio.innerText="Home";
+navProyectos.innerText="Projects";
+navServicios.innerText="Services";
+navContacto.innerText="Contact";
+}
+}
+
+window.onload=function(){
+let idiomaGuardado=localStorage.getItem("idioma");
+if(idiomaGuardado){
+idioma.value=idiomaGuardado;
+cambiarIdioma();
+}
+}
+</script>
+
+</body>
+</html>>
+ClassicRevivalGarage/
+│ index.html
+└── imagenes/
+   logo.png
+   taller.jpg
+   camaro.jpg
+   mustang.jpg
+   mecanico.jpg
+   chapista.jpg
+   pintor.jpg
+   antes.jpg
+   despues.jpg
+   restauracion1.jpg
+   restauracion2.jpg
+   restauracion3.jpg
+   restauracion4.jpg
